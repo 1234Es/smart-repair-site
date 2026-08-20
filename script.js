@@ -445,11 +445,33 @@ function initServiceMap(){
     radius: SERVICE_RADIUS_METERS
   });
 
-  if (circle.getBounds) {
-    map.fitBounds(circle.getBounds(), 60);
-  } else {
-    map.setCenter(SERVICE_BASE);
-    map.setZoom(10);
+  const fitToCircle = () => {
+    if (circle.getBounds) {
+      map.fitBounds(circle.getBounds(), 60);
+    } else {
+      map.setCenter(SERVICE_BASE);
+      map.setZoom(10);
+    }
+  };
+  fitToCircle();
+
+  // The map's tile layer can get stuck rendering a single tile in the
+  // corner if fitBounds races the map's own startup (a known Maps JS API
+  // quirk). Forcing one resize on the next frame reliably unsticks it.
+  requestAnimationFrame(() => {
+    google.maps.event.trigger(map, 'resize');
+    fitToCircle();
+  });
+
+  // Also re-trigger if the container's own size later changes (window
+  // resize, orientation change, accordion-driven layout shifts, etc.).
+  if (window.ResizeObserver) {
+    let isFirst = true;
+    new ResizeObserver(() => {
+      if (isFirst) { isFirst = false; return; }
+      google.maps.event.trigger(map, 'resize');
+      fitToCircle();
+    }).observe(el);
   }
 }
 // IMPORTANT: expose callback globally for Google loader
