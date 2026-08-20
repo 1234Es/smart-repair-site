@@ -28,6 +28,7 @@ img{ max-width:100%; display:block; }
 h2{ color: var(--brand-600)}
 .container{ width:min(1100px, 92vw); margin-inline:auto; }
 .nowrap{ white-space:nowrap; }
+@media(max-width:400px){ .nowrap{ white-space:normal; } }
 .small{ font-size:.92rem; color:var(--muted); }
 
 /* ===================================================
@@ -170,8 +171,8 @@ h2{ color: var(--brand-600)}
 /* ===================================================
    WHY CHOOSE ME
    =================================================== */
-.why-grid{ list-style:none; margin:1rem 0 1.25rem; padding:0; display:grid; gap:12px; grid-template-columns:1fr 1fr; }
-@media(min-width:900px){ .why-grid{ grid-template-columns:repeat(3,1fr); gap:14px; } }
+.why-grid{ list-style:none; margin:1rem 0 1.25rem; padding:0; display:grid; gap:12px; grid-template-columns:repeat(2, minmax(0,1fr)); }
+@media(min-width:900px){ .why-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; } }
 .why-card{ background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:14px; padding:14px; box-shadow:var(--shadow); transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
 .why-card:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(15,23,42,.12); border-color:rgba(37,99,235,.25); }
 .why-card-top{ display:flex; align-items:center; gap:.6rem; margin-bottom:.35rem; }
@@ -317,7 +318,7 @@ h2{ color: var(--brand-600)}
 .skip-link:focus{ left:1rem; top:1rem; width:auto; height:auto; padding:.5rem .8rem; background:#000; color:#fff; border-radius:8px; z-index:1000; }
 
 /* --- Smooth anchor scrolling + no horizontal overflow --- */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body { overflow-x: hidden; }
 
 /* When you jump to a section, leave space for the sticky header */
